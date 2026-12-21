@@ -3,6 +3,8 @@ package spring.work.global.security.utils;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.core.Authentication;
@@ -44,7 +46,13 @@ public class AuthenticationHelperServiceImpl implements AuthenticationHelperServ
         UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(login.getUserId(), login.getPassword());
 
         // authenticate 메소드 실행 시 AuthUserDetailsService의 loadUserByUsername 메서드가 실행됨.
-        Authentication authentication = authenticationManagerBuilder.getObject().authenticate(authenticationToken);
+        Authentication authentication;
+        try {
+            authentication = authenticationManagerBuilder.getObject().authenticate(authenticationToken);
+        } catch (InternalAuthenticationServiceException | BadCredentialsException e) {
+            // 아이디/비밀번호 중 무엇이 틀렸는지 노출하지 않도록 동일한 메시지로 통일
+            throw new BusinessException(ExceptionCode.LOGIN_FAILED);
+        }
 
         // 토큰 생성
         TokenInfo tokenInfo = jwtTokenProvider.generateToken(authentication);

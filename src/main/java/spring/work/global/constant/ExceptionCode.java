@@ -25,6 +25,7 @@ public enum ExceptionCode {
     // User 도메인 에러 코드
     USER_NOT_FOUND("USERNAME_NOT_FOUND", "유저 정보를 찾을 수 없습니다."),
     USER_EXIST("USER_EXIST", "이미 존재하는 유저ID입니다."),
+    LOGIN_FAILED("LOGIN_FAILED", "아이디 또는 비밀번호가 일치하지 않습니다."),
 
     // Post 도메인 에러 코드
     POST_NOT_FOUND("POST_NOT_FOUND", "게시물 정보를 찾을 수 없습니다."),
