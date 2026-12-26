@@ -42,6 +42,7 @@ public class PostCustomRepositoryImpl implements PostCustomRepository {
                         post.videoUrl,
                         post.viewCnt,
                         users.nickname,
+                        users.profileImageUrl.as("authorProfileImageUrl"),
                         post.createdUser,
                         post.createdAt
                 ))

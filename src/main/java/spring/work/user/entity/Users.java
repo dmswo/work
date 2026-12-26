@@ -42,6 +42,9 @@ public class Users extends BaseEntity {
     @Column(length = 200)
     private String address;
 
+    @Column(length = 500)
+    private String profileImageUrl;
+
     public static Users create(Signup dto) {
         return Users.builder()
                 .userId(dto.getUserId())
@@ -52,5 +55,13 @@ public class Users extends BaseEntity {
                 .address(dto.getAddress())
                 .userRole(dto.getUserRole())
                 .build();
+    }
+
+    public void updateProfile(String nickname, String email, String phone, String address, String profileImageUrl) {
+        this.nickname = nickname;
+        this.email = email;
+        this.phone = phone;
+        this.address = address;
+        this.profileImageUrl = profileImageUrl;
     }
 }

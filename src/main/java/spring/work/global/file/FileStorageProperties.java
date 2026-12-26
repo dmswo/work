@@ -16,6 +16,10 @@ public class FileStorageProperties {
     @Getter
     private String videoDir;
 
+    @Value("${file.profile-dir}")
+    @Getter
+    private String profileDir;
+
     @Value("${file.base-url}")
     @Getter
     private String baseUrl;
@@ -24,6 +28,7 @@ public class FileStorageProperties {
         return switch (type) {
             case THUMBNAIL -> thumbnailDir;
             case VIDEO -> videoDir;
+            case PROFILE -> profileDir;
         };
     }
 }

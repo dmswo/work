@@ -21,6 +21,9 @@ public class FileStorageConfig implements WebMvcConfigurer {
 
         registry.addResourceHandler("/files/video/**")
                 .addResourceLocations(toLocation(fileStorageProperties.getVideoDir()));
+
+        registry.addResourceHandler("/files/profile/**")
+                .addResourceLocations(toLocation(fileStorageProperties.getProfileDir()));
     }
 
     private String toLocation(String dir) {

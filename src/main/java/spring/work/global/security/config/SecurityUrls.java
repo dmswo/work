@@ -25,7 +25,8 @@ public final class SecurityUrls {
             "/posts/*/comments",
             "/posts/*/comments/*/replies",
             "/files/thumbnail/**",
-            "/files/video/**"
+            "/files/video/**",
+            "/files/profile/**"
     };
 
     private SecurityUrls() {

@@ -63,6 +63,7 @@ spring:
 file:
   thumbnail-dir: ${FILE_THUMBNAIL_DIR:C:/Users/kej/Desktop/study/work-data/thumbnail}
   video-dir: ${FILE_VIDEO_DIR:C:/Users/kej/Desktop/study/work-data/video}
+  profile-dir: ${FILE_PROFILE_DIR:C:/Users/kej/Desktop/study/work-data/profile}
   base-url: ${FILE_BASE_URL:http://localhost:8080/files}
 
 jwt:
