@@ -14,6 +14,8 @@ public class PostResponse {
     private Long seq;
     private String title;
     private String content;
+    private String thumbnailUrl;
+    private String videoUrl;
     private Long viewCnt;
     private Long commentCnt;
 
@@ -22,6 +24,8 @@ public class PostResponse {
                 .seq(post.getSeq())
                 .title(post.getTitle())
                 .content(post.getContent())
+                .thumbnailUrl(post.getThumbnailUrl())
+                .videoUrl(post.getVideoUrl())
                 .viewCnt(post.getViewCnt())
                 .commentCnt(commentCnt)
                 .build();

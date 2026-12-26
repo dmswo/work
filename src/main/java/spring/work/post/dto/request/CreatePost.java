@@ -15,4 +15,8 @@ public class CreatePost {
     private String title;
     @Schema(defaultValue = "어느 마을에 이상한 사냥꾼이...")
     private String content;
+    @Schema(defaultValue = "https://cdn.work.com/thumbnail/sample.png")
+    private String thumbnailUrl;
+    @Schema(defaultValue = "https://cdn.work.com/video/sample.mp4")
+    private String videoUrl;
 }

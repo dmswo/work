@@ -23,7 +23,9 @@ public final class SecurityUrls {
     public static final String[] PUBLIC_GET_URLS = {
             "/post",
             "/posts/*/comments",
-            "/posts/*/comments/*/replies"
+            "/posts/*/comments/*/replies",
+            "/files/thumbnail/**",
+            "/files/video/**"
     };
 
     private SecurityUrls() {

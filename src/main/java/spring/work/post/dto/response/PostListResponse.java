@@ -23,6 +23,12 @@ public class PostListResponse {
     @Schema(description = "게시글 내용")
     private String content;
 
+    @Schema(description = "썸네일 URL")
+    private String thumbnailUrl;
+
+    @Schema(description = "영상 URL")
+    private String videoUrl;
+
     @Schema(description = "조회수")
     private Long viewCnt;
 

@@ -38,6 +38,8 @@ public class PostCustomRepositoryImpl implements PostCustomRepository {
                         post.seq,
                         post.title,
                         post.content,
+                        post.thumbnailUrl,
+                        post.videoUrl,
                         post.viewCnt,
                         users.nickname,
                         post.createdUser,

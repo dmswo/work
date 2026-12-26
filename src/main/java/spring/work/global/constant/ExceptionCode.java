@@ -39,7 +39,13 @@ public enum ExceptionCode {
     COMMENT_NOT_FOUND("COMMENT_NOT_FOUND", "댓글 정보를 찾을 수 없습니다."),
 
     // Notification 도메인 에러 코드
-    NOTIFICATION_NOT_FOUND("NOTIFICATION_NOT_FOUND", "알림 정보를 찾을 수 없습니다.");
+    NOTIFICATION_NOT_FOUND("NOTIFICATION_NOT_FOUND", "알림 정보를 찾을 수 없습니다."),
+
+    // File 도메인 에러 코드
+    EMPTY_FILE("EMPTY_FILE", "빈 파일은 업로드할 수 없습니다."),
+    UNSUPPORTED_FILE_TYPE("UNSUPPORTED_FILE_TYPE", "지원하지 않는 파일 형식입니다."),
+    FILE_SIZE_EXCEEDED("FILE_SIZE_EXCEEDED", "파일 용량이 허용 범위를 초과했습니다."),
+    FILE_UPLOAD_FAILED("FILE_UPLOAD_FAILED", "파일 업로드에 실패했습니다.");
 
     private final String code;
     private final String message;

@@ -32,6 +32,12 @@ public class Post extends BaseEntity {
     @Column(length = 200)
     private String content;
 
+    @Column(length = 500)
+    private String thumbnailUrl;
+
+    @Column(length = 500)
+    private String videoUrl;
+
     private Long viewCnt;
 
     @ManyToOne(fetch = LAZY)
@@ -46,6 +52,8 @@ public class Post extends BaseEntity {
         return Post.builder()
                 .title(post.getTitle())
                 .content(post.getContent())
+                .thumbnailUrl(post.getThumbnailUrl())
+                .videoUrl(post.getVideoUrl())
                 .viewCnt(0L)
                 .user(user)
                 .build();
@@ -54,5 +62,7 @@ public class Post extends BaseEntity {
     public void modify(UpdatePost request) {
         this.title = request.getTitle();
         this.content = request.getContent();
+        this.thumbnailUrl = request.getThumbnailUrl();
+        this.videoUrl = request.getVideoUrl();
     }
 }

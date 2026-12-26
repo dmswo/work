@@ -55,6 +55,16 @@ spring:
       connect-timeout: 3s
       read-timeout: 5s
 
+  servlet:
+    multipart:
+      max-file-size: 300MB
+      max-request-size: 300MB
+
+file:
+  thumbnail-dir: ${FILE_THUMBNAIL_DIR:C:/Users/kej/Desktop/study/work-data/thumbnail}
+  video-dir: ${FILE_VIDEO_DIR:C:/Users/kej/Desktop/study/work-data/video}
+  base-url: ${FILE_BASE_URL:http://localhost:8080/files}
+
 jwt:
   secret: ${JWT_KEY}
 
